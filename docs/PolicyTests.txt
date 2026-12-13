@@ -1,0 +1,96 @@
+PASS  Default outgoing call keeps ANC while dialing
+PASS  No blind timeout or repeated OFFHOOK opens ANC
+PASS  Canceled call ignores delayed connection
+PASS  Only one switch and one restore after confirmation
+PASS  Signal from outside a call cannot arm the next call
+PASS  Peer hangs up before mode acknowledgement
+PASS  User switched during dialing
+PASS  Manual change after answer is not overwritten
+PASS  Mode report after confirmed answer
+PASS  Mode report during dialing is not an answer
+PASS  Disconnected headset cannot re-open on a stale signal
+PASS  A short gap before pickup can retain the connection signal
+PASS  Reconfirm ANC after a gap before requesting transparent mode
+PASS  Bluetooth returning alone does not activate
+PASS  Reconnected before answer
+PASS  No change when call ends before reconnection
+PASS  Honor the newly reported ADAPTIVE mode
+PASS  No replay after original write while waiting for feedback
+PASS  Do not restore after losing control of an active call
+PASS  Incoming answer-only still works after route changes
+PASS  Relay survives gap without duplicate openings
+PASS  Disabled outgoing ignores peer confirmation
+PASS  Default incoming still reacts to ringing
+PASS  Peer signal does not open incoming call
+PASS  Incoming answer toggle works independently
+PASS  Missed incoming answer-only call stays untouched
+PASS  Relay never changes before connection
+PASS  Relay confirmed sequence
+PASS  Prior confirmation is reset on the next call
+PASS  Test timer ends when outgoing dialing starts
+PASS  A real call can open again after test restoration
+PASS  Reconfiguration cannot force an in-progress dial to open
+PASS  A separate ringing call is not confirmation
+PASS  Restoration disabled on confirmed outgoing
+PASS  One open, one restore for an answered incoming call
+PASS  Never claim restoration before the device confirms
+PASS  Restoration confirmed
+PASS  Rejected / missed call
+PASS  Short ring, late confirmation
+PASS  Dialing starts one switch and an end starts one restore
+PASS  Optional incoming-only mode
+PASS  Incoming-only still handles received calls
+PASS  Incoming timing setting never delays outgoing
+PASS  Hanging up before mode confirmation
+PASS  Manual switch wins during outgoing calls
+PASS  Drop during outgoing cancels ownership
+PASS  Incoming call waiting during outgoing never restarts automation
+PASS  Headset ready after dialing
+PASS  Late report after hangup never opens
+PASS  Outgoing takes over manual test without timer spin
+PASS  Restore on outgoing takeover
+PASS  Excluded outgoing ends test
+PASS  Do not switch disabled ANC on outgoing
+PASS  Do not restore original transparency on outgoing
+PASS  Keep adaptive audio during outgoing
+PASS  No action for initial mode 0
+PASS  No action for initial mode 4
+PASS  No action for initial mode 1
+PASS  No action for initial mode 3
+PASS  Answer-only skips a missed call
+PASS  Answer-only waits until off-hook
+PASS  Restoration disabled
+PASS  Manual override, including a return to transparency
+PASS  Manual ANC is never reopened during the call
+PASS  Disconnect cancels ownership
+PASS  Delayed initial device report during ringing
+PASS  Call waiting does not duplicate writes
+PASS  Five seconds start at confirmation
+PASS  Test restores even if call restore is disabled
+PASS  Test blocked during a call
+PASS  Incoming call takes over a test
+PASS  Restore once after takeover
+PASS  Timeout never claims success
+PASS  Rapid second call queues behind restore
+PASS  Do not overwrite a manual change after an initial skip
+PASS  Stopping test before confirmation
+PASS  Relay outgoing without inventing confirmation
+PASS  Relay restore on hangup once
+PASS  Relay missed call respects answer-only
+PASS  Relay incoming-only mode skips outgoing
+PASS  Relay incoming works in incoming-only mode
+PASS  Relay optional restoration
+PASS  Relay manual test stays open for five seconds
+PASS  Relay manual test requests ANC after five seconds
+PASS  Relay disconnected mid-call never sends stale restore
+PASS  Failed relay never restores ANC
+PASS  Relay takeover prevents test timeout mid call
+PASS  AACP frame sizes
+PASS  Listening mode command
+PASS  Parsing exact frames
+PASS  Reject malformed packets
+PASS  Unknown values ignored
+PASS  Ignore unrelated commands
+PASS  Repeated AACP header
+PASS  No command for unsupported target
+95 checks passed
