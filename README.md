@@ -2,7 +2,7 @@
 
 갤럭시에서 전화를 걸거나 받을 때 에어팟을 주변음 허용으로 전환하고, 통화가 끝나면 노이즈 캔슬링으로 되돌립니다.
 
-**[AirCue 0.4.0 APK 다운로드](https://raw.githubusercontent.com/SMSM237/AirCue/main/downloads/AirCue-0.4.0.apk)** · [같은 버전의 소스 코드](https://github.com/SMSM237/AirCue/archive/0d29574db3807c5a9ad3d40fcda186ccef65d6e3.zip) · [서명과 SHA-256](docs/Verification.md#배포-파일)
+**[AirCue 0.4.0 APK 다운로드](https://github.com/SMSM237/AirCue/releases/download/v0.4.0/AirCue-0.4.0.apk)** · [릴리스 노트](https://github.com/SMSM237/AirCue/releases/tag/v0.4.0) · [소스 코드](https://github.com/SMSM237/AirCue/archive/0d29574db3807c5a9ad3d40fcda186ccef65d6e3.zip) · [서명과 SHA-256](docs/Verification.md#배포-파일)
 
 ![노캔 대기, 발신 연결 대기, 발신 통화 중](docs/AirCue-Preview.png)
 
