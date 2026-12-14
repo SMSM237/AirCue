@@ -1,0 +1,44 @@
+name: Publish the signed AirCue 0.4.0 APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-aircue-0.4.0.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'SMSM237/AirCue' && github.event.before == '5ada9cfc9ce8b73057b1c58e18da6e49fd28a396'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the signed APK and publish v0.4.0
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api 'repos/SMSM237/AirCue/contents/downloads/AirCue-0.4.0.apk?ref=5ada9cfc9ce8b73057b1c58e18da6e49fd28a396' --jq '.content' | base64 --decode > AirCue-0.4.0.apk
+          echo 'a414459684e0160efb100f0b3896ca57ddd397cb7ec02755b4bb60f32f8a148a  AirCue-0.4.0.apk' | sha256sum --check
+          cat > release-notes.md <<'RELEASE_NOTES'
+          갤럭시에서 일반 전화를 걸거나 받을 때 에어팟을 주변음 허용으로 바꾸고 통화 후 노이즈 캔슬링으로 복귀합니다.
+
+          ### 설치
+
+          아래 **Assets**에서 **AirCue-0.4.0.apk**를 받아 설치하세요. Android 13 이상을 지원합니다. 0.3.0 사용자는 기존 앱 위에 설치하면 설정을 유지할 수 있습니다.
+
+          ### 이번 버전에서 바뀐 점
+
+          - 삼성 전화 앱의 나우 바와 맞춤 알림에서 발신 통화 시간을 확인합니다.
+          - 첫 전환 요청 전에 제어 연결이 잠시 끊기면 재연결을 기다립니다.
+          - 자동 감지가 늦을 때 앱이나 상태 알림에서 **지금 주변음 허용**을 선택할 수 있습니다.
+
+          Galaxy Z Fold 8 Wide에서 이전 버전의 발신 즉시 전환을 확인했습니다. 0.4.0의 발신 연결 감지와 수신 전환은 모의 통화로 확인했으며 실제 기기에서의 동작은 전화 앱과 펌웨어에 따라 달라질 수 있습니다.
+
+          [해당 버전 소스와 빌드 스크립트](https://github.com/SMSM237/AirCue/archive/0d29574db3807c5a9ad3d40fcda186ccef65d6e3.zip) · [검증 내역](https://github.com/SMSM237/AirCue/blob/0d29574db3807c5a9ad3d40fcda186ccef65d6e3/docs/Verification.md) · [LibrePods 원본 및 저작권 고지](https://github.com/SMSM237/AirCue/blob/0d29574db3807c5a9ad3d40fcda186ccef65d6e3/NOTICE.md)
+
+          개발자 SMSM · GPL-3.0-or-later
+
+          APK SHA-256 `a414459684e0160efb100f0b3896ca57ddd397cb7ec02755b4bb60f32f8a148a`
+          RELEASE_NOTES
+          gh release create v0.4.0 AirCue-0.4.0.apk --repo SMSM237/AirCue --target "$GITHUB_SHA" --title 'AirCue 0.4.0' --notes-file release-notes.md
